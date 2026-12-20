@@ -1,0 +1,63 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "gpuType": "T4"
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    },
+    "accelerator": "GPU"
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MuVVXe7jrZhH",
+        "outputId": "170b6635-d3b2-48a9-8ded-5f88e1aab37d"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Markah Ujian AI Kau (atas 10,000 gambar baharu): 87.06% tepat!\n",
+            "Ujian Rawak -> Jawapan Sebenar: Baju-T | Tekaan AI Kau: Baju-T\n"
+          ]
+        }
+      ],
+      "source": [
+        "import random\n",
+        "\n",
+        "testset = torchvision.datasets.FashionMNIST(root='./data', train=False, download=True, transform=transform)\n",
+        "nama_pakaian = ['Baju-T', 'Seluar', 'Baju Sejuk', 'Gaun', 'Kot', 'Sandal', 'Kemeja', 'Kasut Sukan', 'Beg', 'But']\n",
+        "\n",
+        "model.eval()\n",
+        "betul = 0\n",
+        "with torch.no_grad():\n",
+        "    for images, labels in torch.utils.data.DataLoader(testset, batch_size=1000):\n",
+        "        images, labels = images.to(device), labels.to(device)\n",
+        "        outputs = model(images)\n",
+        "        _, tekaan = torch.max(outputs, 1)\n",
+        "        betul += (tekaan == labels).sum().item()\n",
+        "\n",
+        "print(f\"Markah Ujian AI Kau (atas 10,000 gambar baharu): {betul / 100:.2f}% tepat!\")\n",
+        "\n",
+        "gambar_rawak, label_sebenar = testset[random.randint(0, 9999)]\n",
+        "with torch.no_grad():\n",
+        "    jawapan_ai = model(gambar_rawak.unsqueeze(0).to(device)).argmax().item()\n",
+        "print(f\"Ujian Rawak -> Jawapan Sebenar: {nama_pakaian[label_sebenar]} | Tekaan AI Kau: {nama_pakaian[jawapan_ai]}\")\n"
+      ]
+    }
+  ]
+}
